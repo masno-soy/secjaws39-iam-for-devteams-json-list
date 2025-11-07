@@ -1,0 +1,51 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "CreateOwnTeamResources",
+            "Effect": "Allow",
+            "Action": [
+                "ec2:*",
+                "s3:*",
+                "lambda:*",
+                "dynamodb:*",
+                "rds:*",
+                "sqs:*",
+                "sns:*",
+                "cloudwatch:*",
+                "logs:*",
+                "ecs:*",
+                "ecr:*"
+            ],
+            "Resource": "*",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestTag/Team": "${aws:PrincipalTag/Team}"
+                }
+            }
+        },
+        {
+            "Sid": "ManageOwnTeamResources",
+            "Effect": "Allow",
+            "Action": [
+                "ec2:*",
+                "s3:*",
+                "lambda:*",
+                "dynamodb:*",
+                "rds:*",
+                "sqs:*",
+                "sns:*",
+                "cloudwatch:*",
+                "logs:*",
+                "ecs:*",
+                "ecr:*"
+            ],
+            "Resource": "*",
+            "Condition": {
+                "StringEquals": {
+                    "aws:ResourceTag/Team": "${aws:PrincipalTag/Team}"
+                }
+            }
+        }
+    ]
+}

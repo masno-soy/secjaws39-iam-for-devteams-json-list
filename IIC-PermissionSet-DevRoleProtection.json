@@ -1,0 +1,36 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "ProtectBoundaryPolicy",
+            "Effect": "Deny",
+            "Action": [
+                "iam:CreatePolicyVersion",
+                "iam:DeletePolicy",
+                "iam:DeletePolicyVersion",
+                "iam:SetDefaultPolicyVersion"
+            ],
+            "Resource": [
+                "arn:aws:iam::123456789012:policy/IAM-DevRole-Boundary"
+            ]
+        },
+        {
+            "Sid": "RequiredBoundaryPolicy",
+            "Effect": "Deny",
+            "Action": [
+                "iam:CreateRole",
+                "iam:PutRolePolicy",
+                "iam:PutRolePermissionsBoundary",
+                "iam:CreateUser",
+                "iam:PutUserPolicy",
+                "iam:PutUserPermissionsBoundary"
+            ],
+            "Resource": "*",
+            "Condition": {
+                "StringNotEquals": {
+                    "iam:PermissionsBoundary": "arn:aws:iam::123456789012:policy/IAM-DevRole-Boundary"
+                }
+            }
+        }
+    ]
+}

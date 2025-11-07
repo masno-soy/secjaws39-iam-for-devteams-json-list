@@ -1,0 +1,25 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "AllowDevelopmentDomain",
+            "Effect": "Allow",
+            "NotAction": [
+                "organizations:*",
+                "account:*",
+                "cloudtrail:Delete*",
+                "cloudtrail:Stop*",
+                "cloudtrail:Update*",
+                "guardduty:Delete*",
+                "guardduty:Disable*",
+                "securityhub:Delete*",
+                "securityhub:Disable*",
+                "config:Delete*",
+                "config:Stop*",
+                "billing:*",
+                "ce:*"
+            ],
+            "Resource": "*"
+        }
+    ]
+}

@@ -3,6 +3,9 @@
 [IAMスペシャル！]Security-JAWS【第39回】 勉強会
 開発チームにIAM管理の権限委譲をしていく方法を考える
 
+## 資料URL
+https://www.docswell.com/s/masno_soy/KYVJ89-2025-11-08-050406
+
 ## 📝 免責事項
 
 本リポジトリのREADMEおよびJSONポリシーは、生成AIを活用して作成されています。
